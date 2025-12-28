@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>VeriNews — AI Fake News Detector</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <div class="mark">AI</div>
+      <div class="brand-text">
+        <div class="title">VeriNews</div>
+        <div class="subtitle">Real-time AI-assisted fake news detection</div>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <button id="themeToggle" class="btn-ghost">Dark / Light</button>
+      <button id="logoutBtn" class="btn-ghost danger">Logout</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section id="homeHero" class="hero card">
+      <div class="hero-left">
+        <h1>Detect fake news instantly — powered by lightweight AI heuristics.</h1>
+        <p class="lead">Paste a headline, article, or URL. The tool analyzes language signals, source cues, and credibility heuristics to estimate whether content is likely real, fake, or uncertain.</p>
+        <div class="cta">
+          <a class="btn" href="#detector">Get Started</a>
+          <a class="btn-ghost" href="about.html">How it works</a>
+        </div>
+      </div>
+
+      <div class="hero-right card small-card">
+        <div><strong>Quick demo</strong></div>
+        <div class="muted">Try pasting a short headline or article and press Analyze</div>
+        <div class="spacer"></div>
+        <div class="spinner demo-spinner"></div>
+      </div>
+    </section>
+
+    <!-- Detector -->
+    <section id="detector" class="card detector">
+      <h2>News Detector</h2>
+      <p class="muted">Paste an article, headline, or URL below. The AI will analyze language cues, source hints, and structural signals.</p>
+
+      <div class="detector-grid">
+        <div>
+          <textarea id="newsInput" placeholder="Paste article text or headline here..."></textarea>
+          <input id="urlInput" type="url" placeholder="(Optional) paste a URL to the article" />
+          <div class="controls">
+            <button id="analyzeBtn" class="btn">Analyze News</button>
+            <button id="clearBtn" class="btn-ghost">Clear</button>
+            <div id="message" class="muted small"></div>
+          </div>
+
+          <div class="panel history-panel card">
+            <div class="panel-title">History</div>
+            <div id="historyList" class="history muted small">No checks yet</div>
+          </div>
+        </div>
+
+        <aside>
+          <div id="resultCard" class="card result-card">
+            <div id="idleContent" class="idle">
+              <strong>Waiting for analysis</strong>
+              <div class="muted">Paste content and click Analyze</div>
+            </div>
+
+            <div id="loading" class="loading" style="display:none;">
+              <div class="spinner"></div>
+              <div class="muted small">Analyzing...</div>
+            </div>
+
+            <div id="resultContent" style="display:none;">
+              <div class="status">
+                <div id="statusDot" class="dot"></div>
+                <div>
+                  <h3 id="statusText">Uncertain</h3>
+                  <div class="muted small">Detection summary</div>
+                </div>
+              </div>
+
+              <div class="meta">
+                <div>Accuracy: <span id="confidence">—%</span></div>
+                <div id="explanation" class="muted small"></div>
+              </div>
+
+              <div class="result-actions">
+                <button id="copyBtn" class="btn-ghost">Copy</button>
+                <button id="saveBtn" class="btn-ghost">Save</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card tips">
+            <strong>Tips</strong>
+            <ul class="muted small">
+              <li>Longer articles give more reliable heuristics.</li>
+              <li>Watch for sensational words, all-caps, and repeated exclamation marks.</li>
+              <li>This demo runs locally — no data leaves your browser.</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- About Preview -->
+    <section class="card about-preview">
+      <h3>About the detector</h3>
+      <p class="muted small">The detector uses lightweight client-side heuristics to flag suspicious language, structural cues, and domain patterns. It's a fast, privacy-first assistant — not a replacement for professional fact-checking.</p>
+      <a href="about.html" class="btn-ghost">Learn more</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="muted small">VeriNews • Demo — Built with HTML/CSS/JS • Data stays in your browser (demo)</div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    // Protect page: ensure user logged in
+    (function(){
+      const logged = localStorage.getItem('verinews_logged_in');
+      if(!logged){
+        // If not logged in redirect to login page
+        window.location.href = 'login.html';
+      } else {
+        // personalize header (optionally)
+        try {
+          const user = JSON.parse(logged);
+          // you could show user name in header if you want
+        } catch(e){}
+      }
+    })();
+  </script>
+</body>
+</html>

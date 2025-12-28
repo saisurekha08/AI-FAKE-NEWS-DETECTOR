@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>VeriNews — Sign Up</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body class="auth-page">
+  <div class="auth-card card">
+    <div class="auth-mark">AI</div>
+    <h1>Create your account</h1>
+    <p class="muted small">Sign up to save your checks and history.</p>
+
+    <form id="signupForm" class="auth-form">
+      <label>Full name
+        <input id="name" type="text" required />
+      </label>
+      <label>Email
+        <input id="email" type="email" required />
+      </label>
+      <label>Password
+        <input id="password" type="password" required />
+      </label>
+
+      <div class="auth-actions">
+        <button class="btn" type="submit">Create account</button>
+      </div>
+    </form>
+
+    <div class="muted small">Already have an account? <a href="login.html" class="link">Login</a></div>
+    <div id="msg" class="muted small"></div>
+  </div>
+
+<script src="script.js"></script>
+<script>
+  // Signup handler (script.js contains helper functions)
+  document.getElementById('signupForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const pass = document.getElementById('password').value;
+    const result = verinews_signup({name,email,pass});
+    const msg = document.getElementById('msg');
+    if(result.ok){
+      msg.textContent = 'Account created. Redirecting to login...';
+      setTimeout(()=> location.href = 'login.html', 1200);
+    } else {
+      msg.textContent = result.err;
+      setTimeout(()=> msg.textContent = '', 3500);
+    }
+  });
+</script>
+</body>
+</html>

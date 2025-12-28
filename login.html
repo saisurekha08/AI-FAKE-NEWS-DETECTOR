@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>VeriNews — Login</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body class="auth-page">
+  <div class="auth-card card">
+    <div class="auth-mark">AI</div>
+    <h1>Welcome back</h1>
+    <p class="muted small">Login to your VeriNews account</p>
+
+    <form id="loginForm" class="auth-form">
+      <label>Email
+        <input id="loginEmail" type="email" required />
+      </label>
+      <label>Password
+        <input id="loginPass" type="password" required />
+      </label>
+
+      <div class="auth-actions">
+        <button class="btn" type="submit">Login</button>
+      </div>
+    </form>
+
+    <div class="muted small">Don’t have an account? <a href="signup.html" class="link">Sign up</a></div>
+    <div id="msg" class="muted small"></div>
+  </div>
+
+<script src="script.js"></script>
+<script>
+document.getElementById('loginForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  const email = document.getElementById('loginEmail').value.trim();
+  const pass = document.getElementById('loginPass').value;
+  const res = verinews_login({email,pass});
+  const msg = document.getElementById('msg');
+  if(res.ok){
+    msg.textContent = 'Login successful. Redirecting...';
+    setTimeout(()=> location.href = 'index.html', 900);
+  } else {
+    msg.textContent = res.err;
+    setTimeout(()=> msg.textContent = '', 3000);
+  }
+});
+</script>
+</body>
+</html>
